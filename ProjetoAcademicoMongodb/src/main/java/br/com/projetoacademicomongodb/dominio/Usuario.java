@@ -6,15 +6,20 @@ package br.com.projetoacademicomongodb.dominio;
 import java.io.Serializable;
 import java.util.Objects;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
 /**
  * Classe responsável em conter os dados do usuário
  * @author ac.meloferreira
  *
  */
+@Document(collection="usuario")
 public class Usuario implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 	
+	@Id
 	private String idUsuario;
 	private String nomeUsuario;
 	private String emailUsuario;

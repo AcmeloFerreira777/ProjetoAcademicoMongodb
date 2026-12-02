@@ -3,16 +3,16 @@
  */
 package br.com.projetoacademicomongodb.resource;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.projetoacademicomongodb.dominio.Usuario;
+import br.com.projetoacademicomongodb.services.UsuarioService;
 
 /**
  * Classe responsável em obter as informacoes do usuario
@@ -23,14 +23,13 @@ import br.com.projetoacademicomongodb.dominio.Usuario;
 @RequestMapping("/usuarios")
 public class UsuarioResource {
 	
+	@Autowired
+	private UsuarioService usuarioService;
+	
 	@GetMapping("/listar")
 	public ResponseEntity<List<Usuario>> buscarTodosUsuarios(){
-		Usuario usuarioUm = new Usuario ("1", "Maria Brown", "maria@gmail.com");
-		Usuario usuarioDois = new Usuario ("2", "Alex Green", "alex@gmail.com");
-		
-		List<Usuario> lista = new ArrayList<>();
-		lista.addAll(Arrays.asList(usuarioUm, usuarioDois));
-		
+
+		List<Usuario> lista = usuarioService.buscarTodosUsuarios();
 		return ResponseEntity.ok().body(lista);
 		
 	}
