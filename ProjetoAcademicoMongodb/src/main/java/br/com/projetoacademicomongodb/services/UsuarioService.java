@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.projetoacademicomongodb.dominio.Usuario;
+import br.com.projetoacademicomongodb.dto.UsuarioDto;
 import br.com.projetoacademicomongodb.repositorio.UsuarioRepositorio;
 import br.com.projetoacademicomongodb.services.exception.ObjectNotFoundException;
 
@@ -32,5 +33,13 @@ public class UsuarioService {
 	public Usuario buscarPorId(String id) {
 		Optional<Usuario> obj = usuarioRepositorio.findById(id);
 	    return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto não encontrado"));
+	}
+	
+	public Usuario inserir(Usuario obj) {
+		return usuarioRepositorio.insert(obj);
+	}
+	
+	public Usuario atravesDto (UsuarioDto objDto) {
+		return new Usuario(objDto.getIdUsuario(), objDto.getNomeUsuario(), objDto.getEmailUsuario());
 	}
 }
