@@ -39,6 +39,11 @@ public class UsuarioService {
 		return usuarioRepositorio.insert(obj);
 	}
 	
+	public void excluirPorId (String id) {
+		buscarPorId(id);
+		usuarioRepositorio.deleteById(id);
+	}
+	
 	public Usuario atravesDto (UsuarioDto objDto) {
 		return new Usuario(objDto.getIdUsuario(), objDto.getNomeUsuario(), objDto.getEmailUsuario());
 	}

@@ -53,5 +53,10 @@ public class UsuarioResource {
 	    return ResponseEntity.created(uri).build();
 	}
 	
+	@PostMapping("/excluirPorId")
+	public ResponseEntity<Void> excluirPorId(@RequestBody Map<String, String> body){
+	    usuarioService.excluirPorId(body.get("id"));
+	    return ResponseEntity.noContent().build();
+	}
 
 }
