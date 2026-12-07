@@ -58,5 +58,12 @@ public class UsuarioResource {
 	    usuarioService.excluirPorId(body.get("id"));
 	    return ResponseEntity.noContent().build();
 	}
+	
+	@PostMapping("/atualizarUsuario")
+	public ResponseEntity<Void> atualizarUsuario(@RequestBody UsuarioDto objDto){
+	    Usuario objeto = usuarioService.atravesDto(objDto);
+	    objeto = usuarioService.atualizarUsuario(objeto);
+	    return ResponseEntity.noContent().build();
+	}
 
 }

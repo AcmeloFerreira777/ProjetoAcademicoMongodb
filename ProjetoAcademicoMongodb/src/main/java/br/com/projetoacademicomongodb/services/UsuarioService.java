@@ -44,6 +44,17 @@ public class UsuarioService {
 		usuarioRepositorio.deleteById(id);
 	}
 	
+	public Usuario atualizarUsuario(Usuario obj) {
+	    Usuario novoObj = buscarPorId(obj.getIdUsuario());
+	    atualizarDados(novoObj, obj);
+	    return usuarioRepositorio.save(novoObj);
+	}
+
+	private void atualizarDados(Usuario novoObj, Usuario obj) {
+	    novoObj.setNomeUsuario(obj.getNomeUsuario());
+	    novoObj.setEmailUsuario(obj.getEmailUsuario());
+	}
+	
 	public Usuario atravesDto (UsuarioDto objDto) {
 		return new Usuario(objDto.getIdUsuario(), objDto.getNomeUsuario(), objDto.getEmailUsuario());
 	}
