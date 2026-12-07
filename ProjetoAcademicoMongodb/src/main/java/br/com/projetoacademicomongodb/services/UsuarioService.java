@@ -16,7 +16,6 @@ import br.com.projetoacademicomongodb.services.exception.ObjectNotFoundException
 
 /**
  * Classe responsável em obter as informacoes do usuario
- * 
  * @author ac.meloferreira
  *
  */

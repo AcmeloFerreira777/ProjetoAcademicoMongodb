@@ -34,14 +34,14 @@ public class UsuarioResource {
 	@Autowired
 	private UsuarioService usuarioService;
 	
-	@GetMapping("/listar")
+	@GetMapping("/buscarUsuario")
 	public ResponseEntity<List<UsuarioDto>> buscarTodosUsuarios(){
 		List<Usuario> lista = usuarioService.buscarTodosUsuarios();
 		List<UsuarioDto> listaDto = lista.stream().map(x -> new UsuarioDto(x)).collect(Collectors.toList());
 		return ResponseEntity.ok().body(listaDto);
 	}
 	
-	@PostMapping("/listarPorId")
+	@PostMapping("/buscarUsuarioPorId")
 	public ResponseEntity<UsuarioDto> buscarPorId(@RequestBody Map<String, String> body){
 		Usuario objeto = usuarioService.buscarPorId(body.get ("id"));
 		return ResponseEntity.ok().body(new UsuarioDto(objeto));
