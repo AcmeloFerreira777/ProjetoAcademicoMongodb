@@ -1,91 +1,108 @@
 # Projeto Acadêmico MongoDB
 
-Projeto acadêmico em Java com Spring Boot e MongoDB que compara o paradigma orientado a documentos com o relacional. A API implementa um sistema de **usuários**, **publicações** e **comentários**, com operações de CRUD, consultas por texto e por período, e discute as decisões de design de um banco de dados orientado a documentos (como embutir objetos em vez de criar relacionamentos).
+Projeto acadêmico em Java com Spring Boot e MongoDB que compara o paradigma orientado a documentos com o relacional. A API implementa um sistema de **usuários**, **publicações** e **comentários**, com operações de CRUD, consultas por título e por texto dentro de um período, e mostra na prática decisões de design de um banco orientado a documentos: quando **embutir** objetos em um documento e quando usar **referências** entre documentos.
 
 ## Tecnologias
 
-- Java
-- Spring Boot (Spring Web e Spring Data MongoDB)
+- Java 25
+- Spring Boot 4.2.0 (Spring Web MVC e Spring Data MongoDB)
 - MongoDB
-- Maven
+- Maven (com Maven Wrapper)
 - Postman (testes das requisições)
-- Eclipse / Spring Tool Suite
 
 ## Estrutura do projeto
 
 ```
 br.com.projetoacademicomongodb
-├── config            # Configuração e carga inicial de dados (Instancia)
-├── dominio           # Entidades: Usuario, Publicacao, Comentario
-├── dto               # Objetos de transferência de dados (UsuarioDto)
+├── config            # Instacia: carga inicial de dados de exemplo
+├── dominio           # Entidades: Usuario e Publicacao
+├── dto               # UsuarioDto, AutorDto e ComentarioDto
 ├── repositorio       # Interfaces de acesso ao MongoDB
 ├── services          # Regras de negócio
-│   └── exception     # Exceções de negócio (ObjectNotFoundException)
+│   └── exception     # ObjectNotFoundException
 └── resources         # Endpoints REST
-    ├── exception     # Tratamento de erros da API
-    └── util          # Utilitários (decodificação de parâmetros e datas)
+    ├── exception     # TratadorExcecoesResource e ErroPadrao
+    └── util          # URL: utilitários de texto e data
 ```
 
 ## Modelo de dados
 
-- **Usuario:** `idUsuario`, `nomeUsuario`, `emailUsuario`
-- **Publicacao:** `dataPublicacao`, `tituloPublicacao`, `corpoPublicacao`, `autorPublicacao` (dados do autor embutidos) e `comentarios` (lista de comentários embutida)
+| Coleção | Campos |
+|---|---|
+| `usuario` | `idUsuario`, `nomeUsuario`, `emailUsuario`, `publicacoes` |
+| `publicacao` | `idPublicacao`, `dataPublicacao`, `tituloPublicacao`, `corpoPublicacao`, `autorPublicacao`, `comentarios` |
 
-Exemplo de documento de publicação no MongoDB:
+**Decisões de design:**
+
+- **Referência (`@DBRef`):** o usuário guarda a lista de `publicacoes` como referências a documentos da coleção de publicações.
+- **Embutido:** a publicação guarda dentro do próprio documento o `autorPublicacao` (`AutorDto`, com id e nome) e a lista de `comentarios` (`ComentarioDto`, com texto, data e autor). Assim, uma única leitura traz a publicação completa, sem precisar de joins.
+
+Exemplo de documento de publicação:
 
 ```json
 {
   "dataPublicacao": "2018-03-23T00:00:00.000Z",
   "tituloPublicacao": "Bom dia",
   "corpoPublicacao": "Acordei feliz hoje!",
-  "autorPublicacao": { "...": "..." },
-  "comentarios": [ { "...": "..." } ]
+  "autorPublicacao": { "idAutor": "...", "nomeAutor": "Maria Brown" },
+  "comentarios": [
+    {
+      "textoComentario": "Tenha um ótimo dia!",
+      "dataComentario": "2018-03-23T00:00:00.000Z",
+      "autor": { "idAutor": "...", "nomeAutor": "Alex Green" }
+    }
+  ]
 }
 ```
 
 ## Como executar
 
-**Pré-requisitos:** JDK instalado, Maven (ou o `mvnw` incluído no projeto) e um MongoDB em execução na máquina.
+**Pré-requisitos:** JDK 25 e MongoDB em execução em `localhost:27017`.
 
-1. Clone o repositório:
+1. Clone o repositório e entre na pasta do projeto:
    ```bash
    git clone https://github.com/AcmeloFerreira777/ProjetoAcademicoMongodb.git
+   cd ProjetoAcademicoMongodb/ProjetoAcademicoMongodb
    ```
-2. Confira a conexão com o MongoDB em `src/main/resources/application.properties`.
+2. A conexão está configurada em `src/main/resources/application.properties`:
+   ```properties
+   spring.mongodb.uri=mongodb://localhost:27017/workshop_mongo
+   ```
 3. Execute a aplicação:
    ```bash
    ./mvnw spring-boot:run
    ```
-   Ou rode a classe `ProjetoAcademicoMongodbApplication` pela IDE.
+   No Windows, use `mvnw.cmd spring-boot:run`. Também é possível rodar a classe `ProjetoAcademicoMongodbApplication` pela IDE.
 4. A API ficará disponível em `http://localhost:8080`.
 
-> A classe `Instancia` recria os dados de exemplo toda vez que a aplicação inicia. Por isso, os **ids mudam a cada reinício**: faça um `GET /usuarios/listar` para pegar os ids atuais antes de testar.
+> **Dados de exemplo:** a classe `Instacia` apaga e recria os dados toda vez que a aplicação inicia, com 3 usuários (Maria Brown, Alex Green e Bob Grey), 2 publicações da Maria e 3 comentários. Como o MongoDB gera ids novos a cada execução, **os ids mudam a cada reinício**. Use `GET /usuarios/buscarUsuario` para pegar os ids atuais antes de testar.
 
 ## Endpoints
 
-Nesta API, os parâmetros de busca são enviados no **body (JSON)** das requisições, e não na URL.
+Nesta API, os dados de busca, exclusão e atualização são enviados no **body (JSON)** das requisições, e não na URL.
 
 ### Usuários (`/usuarios`)
 
-| Método | Rota | Body | Descrição |
+| Método | Rota | Body | Resposta |
 |---|---|---|---|
-| GET | `/usuarios/listar` | — | Lista todos os usuários |
-| GET | `/usuarios/{id}` | — | Busca um usuário pelo id na URL |
-| POST | `/usuarios/listarPorId` | `{"id": "..."}` | Busca um usuário pelo id enviado no body |
-| POST | `/usuarios/inserirUsuario` | `UsuarioDto` | Cria um usuário |
-| POST | `/usuarios/atualizarUsuario` | `UsuarioDto` com `idUsuario` | Atualiza nome e e-mail de um usuário |
-| POST | `/usuarios/excluirPorId` | `{"id": "..."}` | Exclui um usuário |
+| GET | `/usuarios/buscarUsuario` | — | `200` com a lista de usuários |
+| POST | `/usuarios/buscarUsuarioPorId` | `{"id": "..."}` | `200` com o usuário |
+| POST | `/usuarios/inserirUsuario` | `{"nomeUsuario": "...", "emailUsuario": "..."}` | `201 Created` |
+| POST | `/usuarios/atualizarUsuario` | `{"idUsuario": "...", "nomeUsuario": "...", "emailUsuario": "..."}` | `204 No Content` |
+| POST | `/usuarios/excluirPorId` | `{"id": "..."}` | `204 No Content` |
+| POST | `/usuarios/buscarPublicacaoPorUsuario` | `{"id": "..."}` | `200` com as publicações do usuário |
 
 ### Publicações (`/publicacoes`)
 
-| Método | Rota | Body | Descrição |
+| Método | Rota | Body | Resposta |
 |---|---|---|---|
-| POST | `/publicacoes/buscarPublicacaoPorTitulo` | `{"titulo": "bom dia"}` | Busca publicações cujo título contém o texto |
-| POST | `/publicacoes/buscaCompleta` | ver abaixo | Busca por texto e período de datas |
+| POST | `/publicacoes/buscarPublicacaoPorId` | `{"id": "..."}` | `200` com a publicação |
+| POST | `/publicacoes/buscarPublicacaoPorTitulo` | `{"titulo": "bom dia"}` | `200` com as publicações cujo título contém o texto (sem diferenciar maiúsculas de minúsculas) |
+| POST | `/publicacoes/consultaCompleta` | ver abaixo | `200` com as publicações encontradas |
 
-<!-- Complete aqui as demais rotas de publicações e a busca de publicações por usuário, conforme o seu código. -->
+### Consulta completa
 
-**Exemplo de busca completa:** procura o texto no título, no corpo e nos comentários, dentro do período informado. As datas usam o formato `ano-mês-dia`.
+Procura o texto no **título**, no **corpo** e nos **comentários** das publicações, dentro de um período de datas. As datas usam o formato `ano-mês-dia`.
 
 ```json
 {
@@ -95,19 +112,32 @@ Nesta API, os parâmetros de busca são enviados no **body (JSON)** das requisi�
 }
 ```
 
-Se `texto` for omitido, a busca considera todos os textos. Se as datas forem omitidas ou inválidas, a busca usa um período padrão (de 1970 até hoje).
+- Se `texto` for omitido, a busca considera qualquer texto.
+- Se `dataMinima` for omitida ou inválida, usa 01/01/1970.
+- Se `dataMaxima` for omitida ou inválida, usa a data de hoje.
+- A data máxima inclui o dia inteiro: o serviço soma 24 horas a ela antes de consultar.
 
 ## Tratamento de erros
 
-Quando um id não existe, o serviço lança a `ObjectNotFoundException` ("Objeto não encontrado"), que a API deve devolver como **404** em um formato padronizado (`StandardError`, com `timestamp`, `status`, `error`, `message` e `path`).
+Quando um id não existe, o serviço lança a `ObjectNotFoundException`, que o `TratadorExcecoesResource` converte em uma resposta **404** no formato `ErroPadrao`:
+
+```json
+{
+  "carimboDataHora": 1796681389038,
+  "status": 404,
+  "erro": "Não encontrado",
+  "mensagem": "Objeto não encontrado",
+  "caminho": "/usuarios/buscarUsuarioPorId"
+}
+```
 
 ## Testes com o Postman
 
-As requisições estão organizadas em duas coleções, **Usuários** e **Publicações**.
+As requisições estão organizadas em duas coleções, **Usuários** e **Publicações**, com uma requisição para cada endpoint acima.
 
 <!-- Adicione aqui os prints do Postman, por exemplo: -->
-<!-- ![Listar usuários](docs/img/listar-usuarios.png) -->
-<!-- ![Busca completa](docs/img/busca-completa.png) -->
+<!-- ![Buscar usuários](docs/img/buscar-usuarios.png) -->
+<!-- ![Consulta completa](docs/img/consulta-completa.png) -->
 
 ## Autora
 
