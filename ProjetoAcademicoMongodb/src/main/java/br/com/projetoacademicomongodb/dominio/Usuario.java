@@ -4,9 +4,12 @@
 package br.com.projetoacademicomongodb.dominio;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
@@ -23,6 +26,9 @@ public class Usuario implements Serializable{
 	private String idUsuario;
 	private String nomeUsuario;
 	private String emailUsuario;
+	
+	@DBRef(lazy = true)
+	private List<Publicacao> publicacoes = new ArrayList<>();
 	
 	/*
 	 * Construtor padrão
@@ -87,6 +93,22 @@ public class Usuario implements Serializable{
 	 */
 	public void setEmailUsuario(String emailUsuario) {
 		this.emailUsuario = emailUsuario;
+	}
+	
+	/**
+	 * Retorna o publicacoes.
+	 * @return O atributo publicacoes
+	 */
+	public List<Publicacao> getPublicacoes() {
+		return publicacoes;
+	}
+
+	/**
+	 * Especifica o publicacoes.
+	 * @param publicacoes publicacoes a ser setado
+	 */
+	public void setPublicacoes(List<Publicacao> publicacoes) {
+		this.publicacoes = publicacoes;
 	}
 
 	/*

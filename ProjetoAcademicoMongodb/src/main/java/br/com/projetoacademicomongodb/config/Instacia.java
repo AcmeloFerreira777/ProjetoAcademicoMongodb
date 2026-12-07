@@ -50,6 +50,9 @@ public class Instacia implements CommandLineRunner{
 		Publicacao publicacaoDois = new Publicacao(null, sdf.parse("23/03/2018"), "Bom dia", "Acordei feliz hoje!", new AutorDto(maria));
 		
 		publicacaoRepositorio.saveAll(Arrays.asList(publicacaoUm, publicacaoDois));
+		
+		maria.getPublicacoes().addAll(Arrays.asList(publicacaoUm, publicacaoDois));
+		usuarioRepositorio.save(maria);
 	}
 
 }
