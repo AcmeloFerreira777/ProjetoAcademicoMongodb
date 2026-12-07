@@ -7,6 +7,7 @@ import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import br.com.projetoacademicomongodb.dominio.Publicacao;
 import br.com.projetoacademicomongodb.dominio.Usuario;
 import br.com.projetoacademicomongodb.dto.UsuarioDto;
 import br.com.projetoacademicomongodb.services.UsuarioService;
@@ -64,6 +67,12 @@ public class UsuarioResource {
 	    Usuario objeto = usuarioService.atravesDto(objDto);
 	    objeto = usuarioService.atualizarUsuario(objeto);
 	    return ResponseEntity.noContent().build();
+	}
+	
+	@PostMapping("/buscarPublicacaoPorUsuario")
+	public ResponseEntity<List<Publicacao>> buscarPublicacaoPorUsuario(@RequestBody Map<String, String> body){
+		Usuario objeto = usuarioService.buscarPorId(body.get ("id"));
+		return ResponseEntity.ok().body(objeto.getPublicacoes());
 	}
 
 }
