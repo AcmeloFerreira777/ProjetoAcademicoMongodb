@@ -30,6 +30,6 @@ public class PublicacaoService {
 	}
 	
 	public List<Publicacao> buscarTitulo(String text){
-	    return publicacaoRepositorio.findByTituloPublicacaoContainingIgnoreCase(text);
+	    return publicacaoRepositorio.pesquisarTitulo(text);
 	}
 }
