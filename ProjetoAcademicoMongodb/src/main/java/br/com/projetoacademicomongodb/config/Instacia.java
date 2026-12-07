@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Configuration;
 
 import br.com.projetoacademicomongodb.dominio.Publicacao;
 import br.com.projetoacademicomongodb.dominio.Usuario;
+import br.com.projetoacademicomongodb.dto.AutorDto;
 import br.com.projetoacademicomongodb.repositorio.PublicacaoRepositorio;
 import br.com.projetoacademicomongodb.repositorio.UsuarioRepositorio;
 
@@ -43,11 +44,11 @@ public class Instacia implements CommandLineRunner{
 		Usuario alex = new Usuario(null, "Alex Green", "alex@gmail.com");
 		Usuario bob = new Usuario(null, "Bob Grey", "bob@gmail.com");
 		
-		Publicacao publicacaoUm = new Publicacao(null, sdf.parse("21/03/2018"), "Patiu viagem", "Vou viajar para São Paulo. Abraços!", maria);
-		Publicacao publicacaoDois = new Publicacao(null, sdf.parse("23/03/2018"), "Bom dia", "Acordei feliz hoje!", maria);
-		
-		
 		usuarioRepositorio.saveAll(Arrays.asList(maria, alex, bob));
+		
+		Publicacao publicacaoUm = new Publicacao(null, sdf.parse("21/03/2018"), "Patiu viagem", "Vou viajar para São Paulo. Abraços!", new AutorDto(maria));
+		Publicacao publicacaoDois = new Publicacao(null, sdf.parse("23/03/2018"), "Bom dia", "Acordei feliz hoje!", new AutorDto(maria));
+		
 		publicacaoRepositorio.saveAll(Arrays.asList(publicacaoUm, publicacaoDois));
 	}
 

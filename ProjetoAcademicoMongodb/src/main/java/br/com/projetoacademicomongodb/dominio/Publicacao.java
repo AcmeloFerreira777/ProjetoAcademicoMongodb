@@ -10,6 +10,8 @@ import java.util.Objects;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import br.com.projetoacademicomongodb.dto.AutorDto;
+
 /**
  * Classe responsável em conter os dados das publicações
  * @author ac.meloferreira
@@ -25,7 +27,7 @@ public class Publicacao implements Serializable{
 	private Date dataPublicacao;
 	private String tituloPublicacao;
 	private String corpoPublicacao;
-	private Usuario autorPublicacao;
+	private AutorDto autorPublicacao;
 	
 	/*
 	 * Construtor padrão
@@ -37,7 +39,7 @@ public class Publicacao implements Serializable{
 	/*
 	 * Construtor com parametro
 	 */
-	public Publicacao(String idPublicacao, Date dataPublicacao, String tituloPublicacao, String corpoPublicacao, Usuario autorPublicacao) {
+	public Publicacao(String idPublicacao, Date dataPublicacao, String tituloPublicacao, String corpoPublicacao, AutorDto autorPublicacao) {
 		super();
 		this.idPublicacao = idPublicacao;
 		this.dataPublicacao = dataPublicacao;
@@ -114,7 +116,7 @@ public class Publicacao implements Serializable{
 	 * Retorna o autorPublicacao.
 	 * @return O atributo autorPublicacao
 	 */
-	public Usuario getAutorPublicacao() {
+	public AutorDto getAutorPublicacao() {
 		return autorPublicacao;
 	}
 
@@ -122,7 +124,7 @@ public class Publicacao implements Serializable{
 	 * Especifica o autorPublicacao.
 	 * @param autorPublicacao autorPublicacao a ser setado
 	 */
-	public void setAutorPublicacao(Usuario autorPublicacao) {
+	public void setAutorPublicacao(AutorDto autorPublicacao) {
 		this.autorPublicacao = autorPublicacao;
 	}
 
