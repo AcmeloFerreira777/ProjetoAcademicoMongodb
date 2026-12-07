@@ -4,13 +4,16 @@
 package br.com.projetoacademicomongodb.dominio;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Objects;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import br.com.projetoacademicomongodb.dto.AutorDto;
+import br.com.projetoacademicomongodb.dto.ComentarioDto;
 
 /**
  * Classe responsável em conter os dados das publicações
@@ -28,6 +31,8 @@ public class Publicacao implements Serializable{
 	private String tituloPublicacao;
 	private String corpoPublicacao;
 	private AutorDto autorPublicacao;
+	
+	private List<ComentarioDto> comentarios = new ArrayList<>();
 	
 	/*
 	 * Construtor padrão
@@ -128,6 +133,22 @@ public class Publicacao implements Serializable{
 		this.autorPublicacao = autorPublicacao;
 	}
 
+	/**
+	 * Retorna o comentarios.
+	 * @return O atributo comentarios
+	 */
+	public List<ComentarioDto> getComentarios() {
+		return comentarios;
+	}
+
+	/**
+	 * Especifica o comentarios.
+	 * @param comentarios comentarios a ser setado
+	 */
+	public void setComentarios(List<ComentarioDto> comentarios) {
+		this.comentarios = comentarios;
+	}
+	
 	/*
 	 * Metodo implementado para que o objeto seja comparavel apenas pelo id
 	 */
@@ -149,6 +170,6 @@ public class Publicacao implements Serializable{
 			return false;
 		Publicacao other = (Publicacao) obj;
 		return Objects.equals(idPublicacao, other.idPublicacao);
-	}	
+	}
 	
 }

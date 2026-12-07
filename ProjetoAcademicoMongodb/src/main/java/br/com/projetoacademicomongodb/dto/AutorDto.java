@@ -8,7 +8,7 @@ import java.io.Serializable;
 import br.com.projetoacademicomongodb.dominio.Usuario;
 
 /**
- * Classe responsável em obter as informacoes do autor da publicação
+ * Classe responsável em obter as informacoes do autor da publicação ou do comentário
  * @author ac.meloferreira
  *
  */
