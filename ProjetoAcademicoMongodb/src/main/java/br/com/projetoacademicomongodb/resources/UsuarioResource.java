@@ -1,7 +1,7 @@
 /**
  *
  */
-package br.com.projetoacademicomongodb.resource;
+package br.com.projetoacademicomongodb.resources;
 
 import java.net.URI;
 import java.util.List;

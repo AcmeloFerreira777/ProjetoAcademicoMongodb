@@ -1,7 +1,7 @@
 /**
  *
  */
-package br.com.projetoacademicomongodb.resource.exception;
+package br.com.projetoacademicomongodb.resources.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

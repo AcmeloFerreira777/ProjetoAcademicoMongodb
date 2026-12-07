@@ -3,6 +3,7 @@
  */
 package br.com.projetoacademicomongodb.services;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,4 +29,7 @@ public class PublicacaoService {
 	    return obj.orElseThrow(() -> new ObjectNotFoundException("Objeto não encontrado"));
 	}
 	
+	public List<Publicacao> buscarTitulo(String text){
+	    return publicacaoRepositorio.findByTituloPublicacaoContainingIgnoreCase(text);
+	}
 }

@@ -1,8 +1,9 @@
 /**
  *
  */
-package br.com.projetoacademicomongodb.resource;
+package br.com.projetoacademicomongodb.resources;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,4 +34,9 @@ public class PublicacaoResource {
 		return ResponseEntity.ok().body(objeto);
 	}
 	
+	@PostMapping("/buscarPublicacaoPorTitulo")
+	public ResponseEntity<List<Publicacao>> buscarPublicacaoPorTitulo(@RequestBody Map<String, String> body){
+	    List<Publicacao> lista = publicacaoService.buscarTitulo(body.get("titulo"));
+	    return ResponseEntity.ok().body(lista);
+	}
 }

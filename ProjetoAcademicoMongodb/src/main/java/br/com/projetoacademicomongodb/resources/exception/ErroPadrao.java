@@ -1,7 +1,7 @@
 /**
  *
  */
-package br.com.projetoacademicomongodb.resource.exception;
+package br.com.projetoacademicomongodb.resources.exception;
 
 import java.io.Serializable;
 
