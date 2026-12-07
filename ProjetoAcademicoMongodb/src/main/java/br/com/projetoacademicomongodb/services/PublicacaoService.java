@@ -3,6 +3,7 @@
  */
 package br.com.projetoacademicomongodb.services;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,5 +32,10 @@ public class PublicacaoService {
 	
 	public List<Publicacao> buscarTitulo(String text){
 	    return publicacaoRepositorio.pesquisarTitulo(text);
+	}
+	
+	public List<Publicacao> consultaCompleta(String texto, Date dataMinima, Date dataMaxima) {
+	    dataMaxima = new Date(dataMaxima.getTime() + 24 * 60 * 60 * 1000);
+	    return publicacaoRepositorio.consultaCompleta(texto, dataMinima, dataMaxima);
 	}
 }

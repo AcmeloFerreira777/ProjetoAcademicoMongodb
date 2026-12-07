@@ -3,6 +3,9 @@
  */
 package br.com.projetoacademicomongodb.resources;
 
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -38,5 +41,26 @@ public class PublicacaoResource {
 	public ResponseEntity<List<Publicacao>> buscarPublicacaoPorTitulo(@RequestBody Map<String, String> body){
 	    List<Publicacao> lista = publicacaoService.buscarTitulo(body.get("titulo"));
 	    return ResponseEntity.ok().body(lista);
+	}
+	
+	@PostMapping("/consultaCompleta")
+	public ResponseEntity<List<Publicacao>> consultaCompleta(@RequestBody Map<String, String> body){
+	    String texto = body.getOrDefault("texto", "");
+	    Date dataMinima = converterData(body.get("dataMinima"), new Date(0L));
+	    Date dataMaxima = converterData(body.get("dataMaxima"), new Date());
+
+	    List<Publicacao> lista = publicacaoService.consultaCompleta(texto, dataMinima, dataMaxima);
+	    return ResponseEntity.ok().body(lista);
+	}
+
+	private Date converterData(String data, Date padrao) {
+	    if (data == null || data.isBlank()) {
+	        return padrao;
+	    }
+	    try {
+	        return Date.from(LocalDate.parse(data).atStartOfDay().toInstant(ZoneOffset.UTC));
+	    } catch (java.time.format.DateTimeParseException e) {
+	        return padrao;
+	    }
 	}
 }
